@@ -4,294 +4,516 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>GlowUp 90 — Dashboard</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<meta name="theme-color" content="#0B0F19">
+<title>glowup · 90 Days Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23FF6B00'/%3E%3Cstop offset='100%25' stop-color='%23FFB800'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B0F19'/%3E%3Cpath d='M44 21A17 17 0 1 0 49 33H33' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 43C22 41 34 31 48 16' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M40 16h9v9' fill='none' stroke='%23FFB800' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23FF6B00'/%3E%3Cstop offset='100%25' stop-color='%23FFB800'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B0F19'/%3E%3Cpath d='M44 21A17 17 0 1 0 49 33H33' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 43C22 41 34 31 48 16' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M40 16h9v9' fill='none' stroke='%23FFB800' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1013;--card:#161a1f;--card2:#1c2128;--line:#262c34;--tx:#e8eaf0;--dim:#8a94a3;
-  --green:#3ecf8e;--red:#ff6b6b;--amber:#f5b942;--blue:#5aa7ff;--purple:#a78bfa;--orange:#ff9042;
+  --bg:#0B0F19;
+  --card:#141B2D;
+  --card2:#1A2338;
+  --line:#1E2942;
+  --line2:#2A3958;
+  --tx:#F8FAFC;
+  --dim:#8B9BB4;
+  --amber:#FF6B00;
+  --gold:#FFB800;
+  --grad:linear-gradient(135deg,#FF6B00 0%,#FFB800 100%);
+  --green:#10B981;
+  --cyan:#38BDF8;
+  --coral:#F43F5E;
+  --purple:#A78BFA;
+  --glow:0 0 28px rgba(255,107,0,.16);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:14.5px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.wrap{max-width:1120px;margin:0 auto;padding:16px}
-html[data-device="mobile"] .wrap{max-width:560px;padding:12px}
-.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#143a29,#152a3f);border:1px solid #2b4c3e;display:grid;place-items:center;font-size:18px}
-h1{font-size:18px;letter-spacing:.2px;line-height:1.2}
-.dim{color:var(--dim)}.sm{font-size:12px}
-.prog-wrap{flex:1;min-width:200px;max-width:340px}
-.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:4px 0}
-.bar>div{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:99px;transition:width .3s}
-.nav{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav button{background:none;border:none;color:var(--dim);padding:7px 13px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:.15s}
-.nav button.on{background:#123123;color:var(--green)}
-.nav button:hover:not(.on){color:var(--tx);background:var(--card2)}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--dim);cursor:pointer}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.stat b{font-size:22px;display:block;line-height:1.2;margin-bottom:2px}
-.stat span{font-size:11.5px;color:var(--dim)}
+html,body{background:var(--bg);color:var(--tx);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(640px 320px at 8% -4%, rgba(255,107,0,.11), transparent 60%),
+    radial-gradient(520px 300px at 96% 2%, rgba(255,184,0,.07), transparent 60%),
+    var(--bg);
+}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}.sm{font-size:12px}.xs{font-size:11px}
+
+/* SHELL LAYOUT */
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:236px;flex:none;background:rgba(14,20,34,.92);border-right:1px solid var(--line);
+  padding:20px 14px;display:flex;flex-direction:column;gap:18px;
+  position:sticky;top:0;height:100vh;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px}
+.brand-mark{width:38px;height:38px;border-radius:11px;flex:none;background:var(--card);border:1px solid rgba(255,184,0,.22);display:grid;place-items:center;box-shadow:0 0 18px rgba(255,107,0,.18)}
+.wordmark{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.wordmark .up{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordsub{font-size:9.5px;letter-spacing:2.2px;color:var(--dim);font-weight:600;margin-top:3px;text-transform:uppercase}
+.snav{display:flex;flex-direction:column;gap:4px;flex:1}
+.snav button{
+  display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:11px;
+  border:1px solid transparent;background:none;color:var(--dim);font:600 13.5px var(--font);
+  cursor:pointer;text-align:left;transition:all .16s ease;
+}
+.snav button .ic{width:20px;text-align:center;font-size:15px}
+.snav button:hover{color:var(--tx);background:rgba(255,255,255,.03)}
+.snav button.on{
+  color:var(--tx);background:linear-gradient(90deg,rgba(255,107,0,.16),rgba(255,184,0,.04));
+  border-color:rgba(255,107,0,.32);box-shadow:inset 2px 0 0 var(--amber);
+}
+.sfoot{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.smeta{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 11px;font-size:11.5px}
+.main{flex:1;min-width:0;padding:22px 26px 92px;max-width:1200px;margin:0 auto;width:100%}
+
+/* MOBILE TOPBAR & FLOATING NAV */
+.mtop{display:none;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:rgba(11,15,25,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(10px)}
+.mob-bar{
+  display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+  background:rgba(20,27,45,.92);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.08);border-radius:18px;
+  padding:6px 4px;z-index:40;justify-content:space-around;box-shadow:0 12px 32px rgba(0,0,0,.55);
+}
+.mob-bar button{background:none;border:none;color:var(--dim);font:600 10.5px var(--font);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:12px;cursor:pointer;position:relative;transition:.15s}
+.mob-bar button .ic{font-size:16px}
+.mob-bar button.on{color:var(--gold);background:rgba(255,107,0,.12)}
+.mob-bar button.on::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--amber)}
+
+html[data-device="mobile"] .sidebar{display:none}
+html[data-device="mobile"] .mtop{display:flex}
+html[data-device="mobile"] .mob-bar{display:flex}
+html[data-device="mobile"] .main{padding:14px 12px 96px}
+@media(max-width:860px){
+  html[data-device="auto"] .sidebar{display:none}
+  html[data-device="auto"] .mtop{display:flex}
+  html[data-device="auto"] .mob-bar{display:flex}
+  html[data-device="auto"] .main{padding:14px 12px 96px}
+}
+
+/* COMMON UI */
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wrap-row{flex-wrap:wrap}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}
+.sec-h:first-child{margin-top:0}
+h2{font-size:11.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--dim);font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--font);padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--dim);cursor:pointer;transition:.15s}
+.badge:hover{border-color:var(--line2);color:var(--tx)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(16,185,129,.7)}
+.dot.amb{background:var(--gold);box-shadow:0 0 8px rgba(255,184,0,.7)}
+
+.pill{font:700 10.5px var(--font);letter-spacing:.3px;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--dim);white-space:nowrap;border:1px solid transparent}
+.pill.G{background:rgba(16,185,129,.12);color:var(--green);border-color:rgba(16,185,129,.25)}
+.pill.R{background:rgba(244,63,94,.12);color:var(--coral);border-color:rgba(244,63,94,.25)}
+.pill.B,.pill.C{background:rgba(56,189,248,.12);color:var(--cyan);border-color:rgba(56,189,248,.25)}
+.pill.A,.pill.E,.pill.O{background:rgba(255,107,0,.14);color:var(--gold);border-color:rgba(255,184,0,.28)}
+.pill.P{background:rgba(167,139,250,.12);color:var(--purple);border-color:rgba(167,139,250,.25)}
+.pill.PR{background:var(--grad);color:#0B0F19;border:none;box-shadow:0 0 12px rgba(255,184,0,.35)}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.025) 0%,transparent 28%),var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;
+  box-shadow:0 4px 20px rgba(0,0,0,.18);transition:border-color .16s ease;
+}
+.card:hover{border-color:var(--line2)}
+.card.ai{
+  border-color:rgba(255,107,0,.36);
+  background:radial-gradient(360px 180px at 100% 0%,rgba(255,107,0,.12),transparent 65%),var(--card);
+  box-shadow:var(--glow);
+}
+.card.bG{border-left:3px solid var(--green)}
+.card.bO{border-left:3px solid var(--amber)}
+.card.bY{border-left:3px solid var(--gold)}
+.card.bR{border-left:3px solid var(--coral)}
+
+/* HERO BANNER */
+.hero{
+  background:
+    radial-gradient(420px 220px at 95% 20%,rgba(255,184,0,.16),transparent 60%),
+    radial-gradient(340px 200px at 5% 100%,rgba(255,107,0,.12),transparent 60%),
+    linear-gradient(135deg,#131A2C 0%,#171F35 100%);
+  border:1px solid rgba(255,184,0,.22);
+  border-radius:20px;padding:20px 22px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  box-shadow:var(--glow),var(--shadow);
+}
+.hero-title{font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+.hero-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-bar-wrap{min-width:220px;flex:1;max-width:340px}
+.bar{height:8px;background:#0E1422;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:var(--grad);border-radius:99px;transition:width .55s cubic-bezier(.22,1,.36,1)}
+.bar.cyan>div{background:linear-gradient(90deg,#0284C7,#38BDF8)}
+.bar.green>div{background:linear-gradient(90deg,#059669,#10B981)}
+.bar.purple>div{background:linear-gradient(90deg,#7C3AED,#A78BFA)}
+
+/* GRIDS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,184,0,.28),transparent);opacity:.6}
+.stat b{font:700 23px/1.2 var(--mono);display:block;color:var(--tx);margin-bottom:3px}
+.stat span{font-size:11.5px;color:var(--dim);font-weight:500}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 html[data-device="mobile"] .grid2,html[data-device="mobile"] .grid3{grid-template-columns:1fr}
-html[data-device="mobile"] .stats{grid-template-columns:repeat(2,1fr);gap:8px}
-@media(max-width:780px){.grid2,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:8px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:14px}
-.card.ai{border-color:#2f3b52;background:linear-gradient(160deg,#161a1f 60%,#161c28)}
-.card.bG{border-left:4px solid var(--green)}.card.bO{border-left:4px solid var(--purple)}
-.card.bY{border-left:4px solid var(--amber)}.card.bR{border-left:4px solid var(--red)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pill{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--card2);color:var(--dim);white-space:nowrap}
-.pill.G{background:#123527;color:var(--green)}.pill.R{background:#3a1d1d;color:var(--red)}
-.pill.B,.pill.C{background:#15273a;color:var(--blue)}.pill.A,.pill.E{background:#332a12;color:var(--amber)}
-.pill.P{background:#281e3f;color:var(--purple)}
-h2{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--dim);margin:6px 0 10px}
-.ck{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+html[data-device="mobile"] .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+@media(max-width:860px){
+  html[data-device="auto"] .grid2,html[data-device="auto"] .grid3{grid-template-columns:1fr}
+  html[data-device="auto"] .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+}
+
+/* CHECKLIST */
+.ck-grp{font:700 10px var(--font);letter-spacing:1.3px;text-transform:uppercase;color:var(--dim);padding:10px 2px 4px}
+.ck-grp:first-child{padding-top:0}
+.ck{display:flex;align-items:center;gap:12px;padding:10px 6px 10px 10px;border-radius:10px;border-bottom:1px solid rgba(30,41,66,.6);cursor:pointer;user-select:none;transition:background .14s ease;position:relative}
+.ck:hover{background:rgba(255,255,255,.025)}
 .ck:last-child{border-bottom:none}
 .ck input{display:none}
-.ck .box{width:21px;height:21px;border:2px solid var(--dim);border-radius:6px;flex:none;display:grid;place-items:center;font-size:13px;color:transparent;transition:.15s}
-.ck input:checked+.box{background:var(--green);border-color:var(--green);color:#08240f}
-.ck input:checked~.lbl{color:var(--dim);text-decoration:line-through}
-.ck .lbl{flex:1;font-size:13.5px}
-.road{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ck .box{width:21px;height:21px;border:2px solid #3A4B6E;border-radius:7px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent;transition:all .16s ease}
+.ck input:checked+.box{background:var(--grad);border-color:var(--amber);color:#0B0F19;box-shadow:0 0 12px rgba(255,107,0,.4)}
+.ck input:checked~.lbl{color:var(--dim);text-decoration:line-through;opacity:.75}
+.ck .lbl{flex:1;font-size:13.5px;font-weight:500}
+
+/* ROADMAP */
+.road{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
 @media(max-width:520px){.road{grid-template-columns:repeat(4,1fr)}}
-.wk{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:11px;color:var(--dim)}
-.wk b{display:block;font-size:12.5px;color:var(--tx)}
-.wk.cur{border-color:var(--green);background:#10291c;color:var(--tx)}
-.wk.ms{border-color:var(--amber)}
-.log div{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.wk{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 5px;text-align:center;font-size:10.5px;color:var(--dim);transition:.15s}
+.wk b{display:block;font:700 12px var(--mono);color:var(--tx);margin:2px 0}
+.wk.cur{border-color:var(--amber);background:linear-gradient(180deg,rgba(255,107,0,.18),rgba(20,27,45,.9));color:var(--gold);box-shadow:0 0 14px rgba(255,107,0,.22)}
+.wk.ms{border-color:rgba(255,184,0,.45)}
+
+/* LOG */
+.log div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(30,41,66,.65);font-size:12.5px;align-items:flex-start}
 .log div:last-child{border:none}
-.log code{color:var(--blue)}
-.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.tab{padding:6px 13px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--dim);font-size:12.5px;cursor:pointer}
-.tab.on{background:#10291c;border-color:var(--green);color:var(--green)}
-.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-@media(max-width:780px){.rings{grid-template-columns:repeat(2,1fr)}}
-.ring-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.ring-svg{width:84px;height:84px;margin:4px auto 8px;display:block}
-.w-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
-.w-card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
-.w-thumb{width:46px;height:46px;border-radius:8px;object-fit:cover;background:#111418;border:1px solid var(--line);flex:none;display:grid;place-items:center;font-size:18px;color:var(--dim);cursor:pointer}
-.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.ev-item{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card2);cursor:pointer}
-.ev-item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.ev-cap{position:absolute;left:6px;bottom:6px;font-size:10.5px;background:rgba(14,16,19,.82);padding:2px 7px;border-radius:99px;color:var(--tx)}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.cmp-slot{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.cmp-slot img{width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-top:6px}
-.up{display:block;text-align:center;padding:11px;border:1.5px dashed #3a4452;border-radius:12px;color:var(--dim);cursor:pointer;font-size:13px;margin-top:10px;transition:.15s}
-.up:hover{border-color:var(--green);color:var(--green)}
-.run-card{display:flex;gap:12px;padding:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;align-items:flex-start}
-.run-thumb{width:78px;height:78px;border-radius:9px;object-fit:cover;border:1px solid var(--line);background:#101318;flex:none;display:grid;place-items:center;color:var(--dim);font-size:20px;cursor:pointer}
-.nut-day{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.log code{font-family:var(--mono);color:var(--cyan);font-size:11.5px;background:rgba(56,189,248,.08);padding:1px 6px;border-radius:6px}
+
+/* RADIAL RINGS */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:860px){.rings{grid-template-columns:repeat(2,1fr)}}
+.ring-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center}
+.ring-svg{width:92px;height:92px;margin:6px auto 8px;display:block;filter:drop-shadow(0 0 10px rgba(255,107,0,.16))}
+.ring-prog{transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)}
+
+/* WEIGHT CARDS */
+.w-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.w-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;gap:11px;align-items:center}
+.w-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#0E1422;border:1px solid var(--line);flex:none;display:grid;place-items:center;font-size:18px;color:var(--dim);cursor:pointer}
+
+/* NUTRITION */
+.macro-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}
+.macro-box{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:12px}
+.nut-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:9px}
 .nut-day summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13.5px}
 .nut-day summary::-webkit-details-marker{display:none}
-.nut-items{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px}
-.nut-items div{display:flex;justify-content:space-between;padding:3px 0;gap:8px}
-.ms{background:#2a2412;border:1px solid var(--amber);color:var(--amber);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px}
-.empty{color:var(--dim);font-size:13px;text-align:center;padding:16px}
-.hidden{display:none!important}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:16px}
-html[data-device="mobile"] .modal-bg{align-items:end;padding:0}
-.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;width:100%;max-width:440px}
-html[data-device="mobile"] .modal{border-radius:18px 18px 0 0;max-width:100%;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-.modal input,.modal select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:9px 11px;border-radius:9px;margin:6px 0 12px;font-size:14px}
-.btn{background:var(--green);color:#08240f;border:none;border-radius:9px;padding:9px 16px;font-weight:600;font-size:13.5px;cursor:pointer}
-.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
-.mob-bar{display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(22,26,31,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around}
-@media(max-width:780px){.mob-bar{display:flex}.topbar .nav{display:none}}
-html[data-device="mobile"] .mob-bar{display:flex}
-html[data-device="mobile"] .topbar .nav{display:none}
-html[data-device="desktop"] .mob-bar{display:none}
-.mob-bar button{background:none;border:none;color:var(--dim);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer}
-.mob-bar button.on{color:var(--green)}
-.bio-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-.bio-tbl th,.bio-tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-.bio-tbl th{color:var(--dim);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
-.bio-tbl tr:last-child td{border-bottom:none}
+.nut-items{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px}
+.nut-items div{display:flex;justify-content:space-between;padding:4px 0;gap:10px}
+
+/* RUN & BIOMETRICS */
+.run-card{display:flex;gap:13px;padding:13px;background:var(--card2);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;align-items:flex-start}
+.run-thumb{width:76px;height:76px;border-radius:11px;object-fit:cover;border:1px solid var(--line);background:#0E1422;flex:none;display:grid;place-items:center;color:var(--dim);font-size:22px;cursor:pointer}
 .bio-wrap{overflow-x:auto}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-top:6px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
-svg text{font-family:inherit}
+.bio-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.bio-tbl th,.bio-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.bio-tbl th{color:var(--dim);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;background:rgba(14,20,34,.5)}
+.bio-tbl tbody tr:hover{background:rgba(255,255,255,.025)}
+.bio-tbl tr:last-child td{border-bottom:none}
+.sleep-mini{display:flex;height:5px;border-radius:99px;overflow:hidden;background:#0E1422;margin-top:6px;gap:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+
+/* EVIDENCE & INTERACTIVE SLIDER */
+.ba-wrap{position:relative;width:100%;max-width:460px;aspect-ratio:4/5;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#0E1422;user-select:none;touch-action:none}
+.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-after{clip-path:inset(0 0 0 50%)}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold);box-shadow:0 0 12px rgba(255,184,0,.8);pointer-events:none}
+.ba-handle{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:38px;height:38px;border-radius:50%;background:var(--grad);color:#0B0F19;
+  display:grid;place-items:center;font-weight:800;font-size:14px;
+  box-shadow:0 0 20px rgba(255,107,0,.55);cursor:ew-resize;pointer-events:none;
+}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-lbl{position:absolute;top:12px;font:700 10.5px var(--font);letter-spacing:.6px;padding:4px 10px;border-radius:99px;background:rgba(11,15,25,.82);border:1px solid rgba(255,255,255,.12);color:var(--tx);pointer-events:none}
+.ba-lbl.l{left:12px}.ba-lbl.r{right:12px;color:var(--gold);border-color:rgba(255,184,0,.35)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{padding:6px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--dim);font:600 12px var(--font);cursor:pointer;transition:.14s}
+.tab:hover{color:var(--tx);border-color:var(--line2)}
+.tab.on{background:rgba(255,107,0,.15);border-color:rgba(255,184,0,.45);color:var(--gold)}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+.ev-item{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+.ev-item:hover{transform:translateY(-2px);border-color:rgba(255,184,0,.4)}
+.ev-item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ev-cap{position:absolute;left:8px;right:8px;bottom:8px;font:600 10.5px var(--font);background:rgba(11,15,25,.84);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px;color:var(--tx);text-align:center;border:1px solid rgba(255,255,255,.08)}
+
+/* UPLOAD & BUTTONS */
+.up{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;border:1.5px dashed #314266;border-radius:13px;color:var(--dim);cursor:pointer;font:600 13px var(--font);margin-top:10px;background:rgba(14,20,34,.45);transition:.16s}
+.up:hover{border-color:var(--amber);color:var(--gold);background:rgba(255,107,0,.06)}
+.btn{background:var(--grad);color:#0B0F19;border:none;border-radius:10px;padding:9px 16px;font:700 13px var(--font);cursor:pointer;box-shadow:0 4px 16px rgba(255,107,0,.25);transition:.15s}
+.btn:hover{filter:brightness(1.06)}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line2);box-shadow:none}
+
+/* MISC */
+.ms{background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.35);color:var(--gold);border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px;font-weight:500}
+.empty{color:var(--dim);font-size:13px;text-align:center;padding:20px 12px}
+.hidden{display:none!important}
+.view{animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(5,8,14,.78);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:60;padding:16px}
+html[data-device="mobile"] .modal-bg{align-items:end;padding:0}
+.modal{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:20px;width:100%;max-width:460px;box-shadow:var(--shadow)}
+html[data-device="mobile"] .modal{border-radius:20px 20px 0 0;max-width:100%;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.modal input,.modal select{width:100%;background:#0E1422;border:1px solid var(--line2);color:var(--tx);padding:10px 12px;border-radius:10px;margin:8px 0 14px;font:14px var(--font)}
+svg text{font-family:var(--font)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo">✨</div>
-      <div>
-        <h1>GlowUp <span style="color:var(--green)">90</span></h1>
-        <div class="sm dim" id="phase">Memuat...</div>
-      </div>
-    </div>
-    <div class="prog-wrap">
-      <div class="row sm"><span id="date" class="dim">-</span><span id="pct-txt" style="color:var(--green)">0% → 2027-03-01</span></div>
-      <div class="bar"><div id="pbar" style="width:0%"></div></div>
-    </div>
-    <nav class="nav" id="dnav"></nav>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="badge" id="dev-badge" title="Deteksi tampilan Mobile / Desktop"><span class="dot"></span><span id="dev-lbl">Auto</span></button>
-      <button class="badge hidden" id="key-btn" title="Set X-API-Key">🔑 API Key</button>
-    </div>
-  </header>
+<!-- SVG BRAND MARK TEMPLATE (used inline) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="amberGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF6B00"/>
+      <stop offset="100%" stop-color="#FFB800"/>
+    </linearGradient>
+    <linearGradient id="amberArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
 
-  <div class="stats">
-    <div class="stat"><b id="s-day">-</b><span>Day berjalan</span></div>
-    <div class="stat"><b id="s-week">-</b><span>Week</span></div>
-    <div class="stat"><b id="s-streak">-</b><span>Streak (≥5/6)</span></div>
-    <div class="stat"><b id="s-ck">-</b><span>Checklist hari ini</span></div>
+<header class="mtop">
+  <div class="brand" style="padding:0">
+    <div class="brand-mark" style="width:32px;height:32px">
+      <svg width="22" height="22" viewBox="0 0 64 64"><path d="M44 21A17 17 0 1 0 49 33H33" fill="none" stroke="url(#amberGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 43C22 41 34 31 48 16" fill="none" stroke="url(#amberGrad)" stroke-width="4.5" stroke-linecap="round"/><path d="M40 16h9v9" fill="none" stroke="#FFB800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <div class="wordmark" style="font-size:18px">glow<span class="up">up</span></div>
+      <div class="xs dim" id="m-phase">Memuat...</div>
+    </div>
   </div>
-  <div id="msbox"></div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <button class="badge" id="m-dev-badge"><span class="dot"></span><span id="m-dev-lbl">Auto</span></button>
+    <button class="badge hidden" id="m-key-btn">🔑</button>
+  </div>
+</header>
 
-  <!-- TAB 1: HARI INI -->
-  <section id="v-hari" class="view">
-    <div class="grid2">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 64 64"><path d="M44 21A17 17 0 1 0 49 33H33" fill="none" stroke="url(#amberGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 43C22 41 34 31 48 16" fill="none" stroke="url(#amberGrad)" stroke-width="4.5" stroke-linecap="round"/><path d="M40 16h9v9" fill="none" stroke="#FFB800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
       <div>
-        <h2>Jadwal & Checklist Hari Ini</h2>
-        <div class="card" id="sched"></div>
-        <div class="card" id="cklist"></div>
-      </div>
-      <div>
-        <h2>Fokus Minggu W<span id="wk-n">-</span></h2>
-        <div class="card bR"><b id="misi">-</b><div class="sm dim" id="bbt" style="margin-top:4px"></div></div>
-        <h2>Roadmap 12 Minggu</h2>
-        <div class="card"><div class="road" id="road"></div></div>
-        <h2>Log Harian</h2>
-        <div class="card log" id="log"></div>
+        <div class="wordmark">glow<span class="up">up</span></div>
+        <div class="wordsub">90 Days</div>
       </div>
     </div>
-  </section>
 
-  <!-- TAB 2: PROGRESSION & AI -->
-  <section id="v-prog" class="view hidden">
-    <div class="row" style="margin-bottom:10px">
-      <h2 style="margin:0">Progression & Capaian</h2>
-      <span class="pill G" id="ai-src">Synced via Hermes AI</span>
-    </div>
-    <div class="rings" id="prog-rings"></div>
-    <div class="grid2">
-      <div class="card">
-        <div class="row" style="margin-bottom:10px"><b>Tren & Capaian Per Pilar</b><span class="sm dim">90-Day Tracker</span></div>
-        <div id="prog-pillars"></div>
-      </div>
-      <div class="card ai">
-        <div class="row" style="margin-bottom:10px"><b>✨ Analisis & Rekomendasi Hermes AI</b><span class="pill P">Auto</span></div>
-        <div id="prog-ai"></div>
-      </div>
-    </div>
-  </section>
+    <nav class="snav" id="dnav"></nav>
 
-  <!-- TAB 3: TIMBANG -->
-  <section id="v-timbang" class="view hidden">
-    <div class="grid2">
-      <div class="card">
-        <div class="row" style="margin-bottom:8px">
-          <div><b>Evidence Timbang (Week 1 – Terakhir)</b><div class="sm dim" id="wt-sum">-</div></div>
-          <span class="pill G" id="wt-pct">0%</span>
+    <div class="sfoot">
+      <div class="smeta">
+        <div class="row" style="margin-bottom:5px"><span class="dim">Health Connect</span><span id="sb-hc-dot" class="dot amb"></span></div>
+        <div class="xs dim" id="sb-hc-txt">Ready to sync</div>
+      </div>
+      <button class="badge" id="dev-badge" style="justify-content:center"><span class="dot"></span><span id="dev-lbl">Auto Detect</span></button>
+      <button class="badge hidden" id="key-btn" style="justify-content:center">🔑 API Key</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="msbox"></div>
+
+    <!-- TAB 1: HARI INI -->
+    <section id="v-hari" class="view">
+      <div class="hero">
+        <div>
+          <div class="xs dim" style="letter-spacing:1.6px;text-transform:uppercase;font-weight:700;margin-bottom:4px" id="date">-</div>
+          <div class="hero-title" id="hero-title">Day <span>-</span> / 90</div>
+          <div class="sm dim" id="phase" style="margin-top:4px">Memuat program...</div>
         </div>
-        <div id="wt-chart"></div>
-      </div>
-      <div class="card">
-        <div class="row" style="margin-bottom:8px"><b>Upload Foto Timbangan</b><span class="sm dim">Auto-tag tanggal</span></div>
-        <p class="sm dim" style="margin-bottom:8px">Hermes AI otomatis mencatat berat dari foto timbangan, atau upload langsung di sini:</p>
-        <label class="up" id="up-wt">+ Upload Foto Timbangan</label>
-        <input type="file" id="f-wt" accept="image/*" hidden>
-      </div>
-    </div>
-    <h2>Kartu Timbang Mingguan (W1 – W12)</h2>
-    <div class="w-cards" id="wt-cards"></div>
-  </section>
-
-  <!-- TAB 4: MAKAN -->
-  <section id="v-makan" class="view hidden">
-    <div class="grid2">
-      <div class="card">
-        <div class="row" style="margin-bottom:6px"><b>Makan Hari Ini</b><span class="sm dim" id="f-target"></span></div>
-        <div class="row"><b id="f-kkal" style="font-size:20px">0 kkal</b><b id="f-prot" style="color:var(--blue);font-size:18px">0g protein</b></div>
-        <div class="bar"><div id="f-bar" style="width:0%;background:linear-gradient(90deg,var(--orange),var(--amber))"></div></div>
-        <div class="sm" id="f-list" style="margin-top:8px"></div>
-      </div>
-      <div class="card">
-        <div class="row" style="margin-bottom:8px"><b>Grafik Kalori & Protein Harian</b><span class="sm dim">Target 2.450 kkal · 120g</span></div>
-        <div id="nut-chart"></div>
-      </div>
-    </div>
-    <h2>History Makan Harian</h2>
-    <div id="nut-history"></div>
-  </section>
-
-  <!-- TAB 5: AKTIVITAS, TIDUR, HR & LARI -->
-  <section id="v-lari" class="view hidden">
-    <div class="row" style="margin-bottom:10px;flex-wrap:wrap">
-      <h2 style="margin:0">Aktivitas · Tidur · Heart Rate · Lari</h2>
-      <span class="pill B" id="bio-status">Health Connect Ready</span>
-    </div>
-    <div class="stats" id="bio-kpis" style="margin-top:0"></div>
-    <div class="grid2">
-      <div class="card">
-        <div class="row" style="margin-bottom:8px">
-          <div><b>Tren 7 Hari: Aktivitas & Tidur</b><div class="sm dim" id="bio-sub">Menunggu sinkronisasi Health Connect</div></div>
-          <span class="pill P" id="bio-avg-lbl">7D Avg</span>
+        <div class="hero-bar-wrap">
+          <div class="row sm" style="margin-bottom:6px"><span class="dim">90-Day Progress Arc</span><span class="mono" id="pct-txt" style="color:var(--gold);font-weight:700">0%</span></div>
+          <div class="bar" style="height:10px"><div id="pbar" style="width:0%"></div></div>
+          <div class="row xs dim" style="margin-top:6px"><span>Start 2026-12-01</span><span>Finish 2027-03-01</span></div>
         </div>
-        <div id="bio-chart"></div>
-        <div class="legend">
-          <span><i style="background:#5aa7ff"></i>Langkah</span>
-          <span><i style="background:#a78bfa"></i>Tidur (jam)</span>
-          <span><i style="background:#3ecf8e"></i>Target 6 jam</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="s-day">-</b><span>Day berjalan</span></div>
+        <div class="stat"><b id="s-week">-</b><span>Week & Fase</span></div>
+        <div class="stat"><b id="s-streak" style="color:var(--gold)">-</b><span>Streak (≥5/6)</span></div>
+        <div class="stat"><b id="s-ck" style="color:var(--green)">-</b><span>Checklist hari ini</span></div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="sec-h"><h2>Jadwal & Checklist Hari Ini</h2></div>
+          <div class="card" id="sched"></div>
+          <div class="card" id="cklist"></div>
+        </div>
+        <div>
+          <div class="sec-h"><h2>Fokus Minggu W<span id="wk-n">-</span></h2></div>
+          <div class="card bO">
+            <div style="font-weight:700;font-size:15px" id="misi">-</div>
+            <div class="sm dim" id="bbt" style="margin-top:6px"></div>
+          </div>
+          <div class="sec-h"><h2>Roadmap 12 Minggu</h2><span class="xs dim">🏁 Milestone</span></div>
+          <div class="card"><div class="road" id="road"></div></div>
+          <div class="sec-h"><h2>Log Harian</h2></div>
+          <div class="card log" id="log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROGRESSION & AI -->
+    <section id="v-prog" class="view hidden">
+      <div class="sec-h">
+        <h2>Progression & Capaian</h2>
+        <span class="pill A" id="ai-src">Synced via Hermes AI</span>
+      </div>
+      <div class="rings" id="prog-rings"></div>
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="margin-bottom:14px"><b>Capaian Per Pilar</b><span class="xs dim">90-Day Tracker</span></div>
+          <div id="prog-pillars"></div>
+        </div>
+        <div class="card ai">
+          <div class="row" style="margin-bottom:12px"><b>✨ Analisis & Rekomendasi Hermes AI</b><span class="pill PR">AI</span></div>
+          <div id="prog-ai"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TIMBANG -->
+    <section id="v-timbang" class="view hidden">
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="margin-bottom:10px">
+            <div><b>Kurva Lean Bulk (W1 – W12)</b><div class="sm dim" id="wt-sum">-</div></div>
+            <span class="pill PR" id="wt-pct">0%</span>
+          </div>
+          <div id="wt-chart"></div>
+          <div class="legend">
+            <span><i style="background:#FF6B00"></i>BB Aktual</span>
+            <span><i style="background:#38BDF8"></i>Target Lean Bulk</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:6px"><b>Upload Foto Timbangan</b><span class="xs dim">Auto-tag tanggal</span></div>
+          <p class="sm dim" style="margin-bottom:8px">Hermes AI otomatis membaca angka timbangan dari foto, atau upload manual di sini:</p>
+          <label class="up" id="up-wt">⚖️ + Upload Foto Timbangan</label>
+          <input type="file" id="f-wt" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="sec-h"><h2>Kartu Timbang Mingguan (W1 – W12)</h2></div>
+      <div class="w-cards" id="wt-cards"></div>
+    </section>
+
+    <!-- TAB 4: MAKAN -->
+    <section id="v-makan" class="view hidden">
+      <div class="grid2">
+        <div class="card">
+          <div class="row"><b>Makan Hari Ini</b><span class="xs dim" id="f-target"></span></div>
+          <div class="macro-hero">
+            <div class="macro-box">
+              <div class="xs dim">Kalori</div>
+              <b class="mono" id="f-kkal" style="font-size:20px;color:var(--gold)">0 kkal</b>
+              <div class="bar" style="margin-top:7px"><div id="f-bar" style="width:0%"></div></div>
+            </div>
+            <div class="macro-box">
+              <div class="xs dim">Protein</div>
+              <b class="mono" id="f-prot" style="font-size:20px;color:var(--cyan)">0g</b>
+              <div class="bar cyan" style="margin-top:7px"><div id="f-pbar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="sm" id="f-list"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:8px"><b>Grafik 7 Hari: Kalori & Protein</b><span class="xs dim">Target 2.450 · 120g</span></div>
+          <div id="nut-chart"></div>
+          <div class="legend">
+            <span><i style="background:#FF6B00"></i>Kalori</span>
+            <span><i style="background:#38BDF8"></i>Protein</span>
+            <span><i style="background:#10B981"></i>Target 2.450 kkal</span>
+          </div>
+        </div>
+      </div>
+      <div class="sec-h"><h2>History Makan Harian</h2></div>
+      <div id="nut-history"></div>
+    </section>
+
+    <!-- TAB 5: AKTIVITAS, TIDUR, HR & LARI -->
+    <section id="v-lari" class="view hidden">
+      <div class="sec-h wrap-row">
+        <h2>Aktivitas · Tidur · Heart Rate · Lari</h2>
+        <span class="pill B" id="bio-status">Health Connect Ready</span>
+      </div>
+      <div class="stats" id="bio-kpis"></div>
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="margin-bottom:8px">
+            <div><b>Tren 7 Hari: Aktivitas & Tidur</b><div class="xs dim" id="bio-sub">Menunggu sinkronisasi Health Connect</div></div>
+            <span class="pill A" id="bio-avg-lbl">7D Avg</span>
+          </div>
+          <div id="bio-chart"></div>
+          <div class="legend">
+            <span><i style="background:#38BDF8"></i>Langkah</span>
+            <span><i style="background:#FFB800"></i>Tidur (jam)</span>
+            <span><i style="background:#10B981"></i>Target 6 jam</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:10px">
+            <div><b>Sesi Lari & Catatan</b><div class="xs dim" id="run-sum">-</div></div>
+            <span class="pill G">Strava / HC</span>
+          </div>
+          <div id="run-pr"></div>
+          <div id="run-list" style="margin-top:10px"></div>
+          <label class="up" id="up-run">🏃 + Upload Screenshot Strava</label>
+          <input type="file" id="f-run" accept="image/*" hidden>
         </div>
       </div>
       <div class="card">
         <div class="row" style="margin-bottom:10px">
-          <div><b>Sesi Lari & Catatan</b><div class="sm dim" id="run-sum">-</div></div>
-          <span class="pill G">Strava / HC</span>
+          <b>Riwayat Harian Biometrik (My Health → Health Connect)</b>
+          <span class="xs dim" id="bio-count">0 hari</span>
         </div>
-        <div id="run-pr"></div>
-        <div id="run-list" style="margin-top:10px"></div>
-        <label class="up" id="up-run">+ Upload Screenshot Strava</label>
-        <input type="file" id="f-run" accept="image/*" hidden>
+        <div class="bio-wrap" id="bio-table"></div>
       </div>
-    </div>
-    <div class="card">
-      <div class="row" style="margin-bottom:8px">
-        <b>Riwayat Harian Biometrik (My Health → Health Connect)</b>
-        <span class="sm dim" id="bio-count">0 hari</span>
-      </div>
-      <div class="bio-wrap" id="bio-table"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAB 6: EVIDENCE -->
-  <section id="v-ev" class="view hidden">
-    <div class="card">
-      <div class="row" style="margin-bottom:10px;flex-wrap:wrap">
-        <b>Perbandingan Before / After</b>
-        <div style="display:flex;gap:8px;align-items:center">
-          <span class="sm dim">Bandingkan Day 0 vs:</span>
-          <select id="cmp-sel" style="background:var(--card2);border:1px solid var(--line);color:var(--tx);padding:4px 10px;border-radius:8px;font-size:12.5px">
-            <option value="bulan1">Bulan 1 (Day 30)</option>
-            <option value="bulan2">Bulan 2 (Day 60)</option>
-            <option value="bulan3">Bulan 3 (Day 90)</option>
+    <!-- TAB 6: EVIDENCE -->
+    <section id="v-ev" class="view hidden">
+      <div class="card">
+        <div class="row wrap-row" style="margin-bottom:12px">
+          <div><b>Perbandingan Before / After</b><div class="xs dim">Geser garis emas untuk membandingkan</div></div>
+          <select id="cmp-sel" style="background:#0E1422;border:1px solid var(--line2);color:var(--tx);padding:6px 11px;border-radius:9px;font:600 12.5px var(--font)">
+            <option value="bulan1">Day 0 vs Bulan 1 (Day 30)</option>
+            <option value="bulan2">Day 0 vs Bulan 2 (Day 60)</option>
+            <option value="bulan3">Day 0 vs Bulan 3 (Day 90)</option>
           </select>
         </div>
+        <div id="cmp-box"></div>
       </div>
-      <div class="cmp" id="cmp-box"></div>
-    </div>
-    <div class="row" style="flex-wrap:wrap;margin-bottom:8px">
-      <div class="tabs" id="evtabs" style="margin:0"></div>
-      <label class="btn" style="padding:7px 14px;font-size:12.5px" id="up-ev-btn">+ Upload Foto Fase Ini</label>
-      <input type="file" id="f-ev" accept="image/*" hidden>
-    </div>
-    <div class="ev" id="ev"></div>
-  </section>
+      <div class="row wrap-row" style="margin-bottom:12px">
+        <div class="tabs" id="evtabs"></div>
+        <label class="btn" style="padding:8px 14px;font-size:12.5px" id="up-ev-btn">+ Upload Foto Fase</label>
+        <input type="file" id="f-ev" accept="image/*" hidden>
+      </div>
+      <div class="ev" id="ev"></div>
+    </section>
+  </main>
 </div>
 
 <nav class="mob-bar" id="mnav"></nav>
 
-<!-- MODAL: LIGHTBOX / API KEY / DEVICE VIEW -->
 <div class="modal-bg hidden" id="modal-bg">
   <div class="modal" id="modal-body"></div>
 </div>
@@ -299,7 +521,7 @@ svg text{font-family:inherit}
 <script>
 const $ = id => document.getElementById(id);
 const TABS = [
-  {id:'hari', lbl:'Hari Ini', ic:'📋'},
+  {id:'hari', lbl:'Hari Ini', ic:'⚡'},
   {id:'prog', lbl:'Progression', ic:'📈'},
   {id:'timbang', lbl:'Timbang', ic:'⚖️'},
   {id:'makan', lbl:'Makan', ic:'🍗'},
@@ -311,10 +533,12 @@ let viewPref = localStorage.getItem('glowup_view') || 'auto';
 
 function detectDevice(){
   const uaMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  const narrow = window.matchMedia('(max-width: 780px)').matches;
+  const narrow = window.matchMedia('(max-width: 860px)').matches;
   const resolved = viewPref === 'auto' ? ((uaMobile || narrow) ? 'mobile' : 'desktop') : viewPref;
   document.documentElement.setAttribute('data-device', resolved);
-  $('dev-lbl').textContent = viewPref === 'auto' ? `Auto (${resolved === 'mobile' ? 'HP' : 'PC'})` : (resolved === 'mobile' ? 'Mobile' : 'Desktop');
+  const lbl = viewPref === 'auto' ? `Auto (${resolved === 'mobile' ? 'HP' : 'PC'})` : (resolved === 'mobile' ? 'Mobile' : 'Desktop');
+  $('dev-lbl').textContent = lbl;
+  $('m-dev-lbl').textContent = resolved === 'mobile' ? 'HP' : 'PC';
 }
 window.addEventListener('resize', detectDevice);
 detectDevice();
@@ -331,45 +555,53 @@ async function api(url, opts={}){
 }
 
 function renderNav(){
-  $('dnav').innerHTML = TABS.map(t => `<button class="${t.id===curTab?'on':''}" onclick="go('${t.id}')">${t.lbl}</button>`).join('');
-  $('mnav').innerHTML = TABS.map(t => `<button class="${t.id===curTab?'on':''}" onclick="go('${t.id}')"><span>${t.ic}</span><span>${t.lbl}</span></button>`).join('');
+  $('dnav').innerHTML = TABS.map(t => `<button class="${t.id===curTab?'on':''}" onclick="go('${t.id}')"><span class="ic">${t.ic}</span><span>${t.lbl}</span></button>`).join('');
+  $('mnav').innerHTML = TABS.map(t => `<button class="${t.id===curTab?'on':''}" onclick="go('${t.id}')"><span class="ic">${t.ic}</span><span>${t.lbl}</span></button>`).join('');
 }
 function go(id){
   curTab = id;
   document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
   $('v-' + id).classList.remove('hidden');
   renderNav();
+  window.scrollTo({top:0, behavior:'instant'});
 }
 
-function ringSVG(pct, color){
-  const r = 34, c = 2 * Math.PI * r, off = c - (Math.min(100, Math.max(0, pct)) / 100) * c;
-  return `<svg class="ring-svg" viewBox="0 0 84 84">
-    <circle cx="42" cy="42" r="${r}" fill="none" stroke="#222831" stroke-width="7"/>
-    <circle cx="42" cy="42" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"
-      stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 42 42)"/>
-    <text x="42" y="46" text-anchor="middle" fill="#e8eaf0" font-size="16" font-weight="700">${pct}%</text>
+function ringSVG(pct, color, useGrad=false){
+  const r = 36, c = 2 * Math.PI * r, off = c - (Math.min(100, Math.max(0, pct)) / 100) * c;
+  const stroke = useGrad ? 'url(#amberGrad)' : color;
+  return `<svg class="ring-svg" viewBox="0 0 92 92">
+    <circle cx="46" cy="46" r="${r}" fill="none" stroke="#1E2942" stroke-width="8"/>
+    <circle class="ring-prog" cx="46" cy="46" r="${r}" fill="none" stroke="${stroke}" stroke-width="8" stroke-linecap="round"
+      stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 46 46)"/>
+    <text x="46" y="51" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700" font-family="JetBrains Mono,monospace">${pct}%</text>
   </svg>`;
 }
 
 function renderWeightChart(wt){
-  const W = 520, H = 190, padL = 36, padR = 14, padT = 16, padB = 26;
+  const W = 520, H = 200, padL = 36, padR = 16, padT = 18, padB = 26;
   const minY = 57, maxY = 66;
   const x = i => padL + (i / 11) * (W - padL - padR);
   const y = v => padT + (1 - (v - minY) / (maxY - minY)) * (H - padT - padB);
   const tgtPts = wt.weeks.map((w, i) => `${x(i).toFixed(1)},${y(w.target_num).toFixed(1)}`).join(' ');
-  const actPts = wt.weeks.map((w, i) => w.actual != null ? `${x(i).toFixed(1)},${y(w.actual).toFixed(1)}` : null).filter(Boolean);
+  const actCoords = wt.weeks.map((w, i) => w.actual != null ? [x(i), y(w.actual), w.actual] : null).filter(Boolean);
+  const actLine = actCoords.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const baseY = y(minY).toFixed(1);
+  const actArea = actCoords.length > 1
+    ? `${actCoords[0][0].toFixed(1)},${baseY} ${actLine} ${actCoords[actCoords.length-1][0].toFixed(1)},${baseY}`
+    : '';
   let grid = '';
   [58, 60, 62, 64, 66].forEach(v => {
     const yy = y(v).toFixed(1);
-    grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#232932" stroke-width="1"/>
-             <text x="${padL-6}" y="${Number(yy)+4}" text-anchor="end" fill="#8a94a3" font-size="10">${v}</text>`;
+    grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#1E2942" stroke-width="1"/>
+             <text x="${padL-7}" y="${Number(yy)+4}" text-anchor="end" fill="#8B9BB4" font-size="10">${v}</text>`;
   });
-  const xLbls = wt.weeks.map((w, i) => (i%2===0 || i===11) ? `<text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#8a94a3" font-size="10">W${w.week}</text>` : '').join('');
-  const dots = wt.weeks.map((w, i) => w.actual != null ? `<circle cx="${x(i).toFixed(1)}" cy="${y(w.actual).toFixed(1)}" r="4.5" fill="#3ecf8e"/><text x="${x(i).toFixed(1)}" y="${(y(w.actual)-8).toFixed(1)}" text-anchor="middle" fill="#e8eaf0" font-size="10">${w.actual}</text>` : '').join('');
+  const xLbls = wt.weeks.map((w, i) => (i%2===0 || i===11) ? `<text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#8B9BB4" font-size="10">W${w.week}</text>` : '').join('');
+  const dots = actCoords.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#FFB800" stroke="#0B0F19" stroke-width="2"/><text x="${p[0].toFixed(1)}" y="${(p[1]-10).toFixed(1)}" text-anchor="middle" fill="#F8FAFC" font-size="10" font-weight="700">${p[2]}</text>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
     ${grid}${xLbls}
-    <polyline fill="none" stroke="#5aa7ff" stroke-width="2" stroke-dasharray="5,4" points="${tgtPts}"/>
-    ${actPts.length > 1 ? `<polyline fill="none" stroke="#3ecf8e" stroke-width="2.5" points="${actPts.join(' ')}"/>` : ''}
+    ${actArea ? `<polygon fill="url(#amberArea)" points="${actArea}"/>` : ''}
+    <polyline fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5,4" points="${tgtPts}"/>
+    ${actCoords.length > 1 ? `<polyline fill="none" stroke="url(#amberGrad)" stroke-width="3" stroke-linecap="round" points="${actLine}"/>` : ''}
     ${dots}
   </svg>`;
 }
@@ -377,24 +609,24 @@ function renderWeightChart(wt){
 function renderNutChart(items){
   const list = items.slice(-7);
   if(!list.length) return '<div class="empty">Belum ada data makan</div>';
-  const W = 500, H = 180, padL = 34, padB = 24, padT = 16;
+  const W = 500, H = 190, padL = 34, padR = 14, padB = 26, padT = 18;
   const maxK = Math.max(2700, ...list.map(i => i.kkal));
-  const bw = Math.min(20, (W - padL - 20) / list.length / 2.6);
-  const step = (W - padL - 10) / list.length;
+  const step = (W - padL - padR) / list.length;
+  const bw = Math.min(20, step / 2.6);
   const yK = v => padT + (1 - v / maxK) * (H - padT - padB);
   const yP = v => padT + (1 - Math.min(180, v) / 180) * (H - padT - padB);
   const tgtY = yK(2450).toFixed(1);
   const bars = list.map((n, i) => {
-    const cx = padL + i * step + step * 0.22;
+    const cx = padL + i * step + step * 0.2;
     const hK = (H - padB) - yK(n.kkal);
     const hP = (H - padB) - yP(n.protein);
-    return `<rect x="${cx.toFixed(1)}" y="${yK(n.kkal).toFixed(1)}" width="${bw}" height="${Math.max(2,hK).toFixed(1)}" rx="3" fill="#5aa7ff"/>
-            <rect x="${(cx+bw+3).toFixed(1)}" y="${yP(n.protein).toFixed(1)}" width="${bw}" height="${Math.max(2,hP).toFixed(1)}" rx="3" fill="#f5b942"/>
-            <text x="${(cx+bw).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#8a94a3" font-size="10">${n.day}</text>`;
+    return `<rect x="${cx.toFixed(1)}" y="${yK(n.kkal).toFixed(1)}" width="${bw}" height="${Math.max(3,hK).toFixed(1)}" rx="4" fill="url(#amberGrad)"/>
+            <rect x="${(cx+bw+3).toFixed(1)}" y="${yP(n.protein).toFixed(1)}" width="${bw}" height="${Math.max(3,hP).toFixed(1)}" rx="4" fill="#38BDF8"/>
+            <text x="${(cx+bw).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#8B9BB4" font-size="10">${n.day}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
-    <line x1="${padL}" y1="${tgtY}" x2="${W-10}" y2="${tgtY}" stroke="#3ecf8e" stroke-dasharray="4,4" stroke-width="1"/>
-    <text x="${W-12}" y="${Number(tgtY)-4}" text-anchor="end" fill="#3ecf8e" font-size="10">Target 2450 kkal</text>
+    <line x1="${padL}" y1="${tgtY}" x2="${W-padR}" y2="${tgtY}" stroke="#10B981" stroke-dasharray="4,4" stroke-width="1.2"/>
+    <text x="${W-padR}" y="${Number(tgtY)-5}" text-anchor="end" fill="#10B981" font-size="10" font-weight="600">Target 2.450</text>
     ${bars}
   </svg>`;
 }
@@ -408,7 +640,7 @@ function fmtSleep(min){
 function renderBioChart(items){
   const list = items.slice(-7);
   if(!list.length) return '<div class="empty">Belum ada data biometrik. Aktifkan Scheduled Export di Health Connect atau kirim ke <code>POST /api/biometrics</code>.</div>';
-  const W = 500, H = 190, padL = 34, padR = 30, padT = 16, padB = 26;
+  const W = 500, H = 195, padL = 34, padR = 16, padT = 18, padB = 26;
   const maxS = Math.max(10000, ...list.map(i => i.steps || 0));
   const maxSl = 10;
   const step = (W - padL - padR) / list.length;
@@ -421,60 +653,73 @@ function renderBioChart(items){
     const hS = (H - padB) - yS(b.steps || 0);
     const slMin = b.sleep ? (b.sleep.duration_min || 0) : 0;
     const hSl = (H - padB) - ySl(slMin);
-    return `<rect x="${cx.toFixed(1)}" y="${yS(b.steps || 0).toFixed(1)}" width="${bw}" height="${Math.max(2, hS).toFixed(1)}" rx="3" fill="#5aa7ff"/>
-            <rect x="${(cx+bw+3).toFixed(1)}" y="${ySl(slMin).toFixed(1)}" width="${bw}" height="${Math.max(2, hSl).toFixed(1)}" rx="3" fill="#a78bfa"/>
-            <text x="${(cx+bw).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#8a94a3" font-size="10">${b.day}</text>`;
+    return `<rect x="${cx.toFixed(1)}" y="${yS(b.steps || 0).toFixed(1)}" width="${bw}" height="${Math.max(3, hS).toFixed(1)}" rx="4" fill="#38BDF8"/>
+            <rect x="${(cx+bw+3).toFixed(1)}" y="${ySl(slMin).toFixed(1)}" width="${bw}" height="${Math.max(3, hSl).toFixed(1)}" rx="4" fill="url(#amberGrad)"/>
+            <text x="${(cx+bw).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#8B9BB4" font-size="10">${b.day}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
-    <line x1="${padL}" y1="${tgt6}" x2="${W-padR}" y2="${tgt6}" stroke="#3ecf8e" stroke-dasharray="4,4" stroke-width="1"/>
-    <text x="${W-padR}" y="${Number(tgt6)-4}" text-anchor="end" fill="#3ecf8e" font-size="10">Target tidur 6j</text>
+    <line x1="${padL}" y1="${tgt6}" x2="${W-padR}" y2="${tgt6}" stroke="#10B981" stroke-dasharray="4,4" stroke-width="1.2"/>
+    <text x="${W-padR}" y="${Number(tgt6)-5}" text-anchor="end" fill="#10B981" font-size="10" font-weight="600">Target tidur 6j</text>
     ${bars}
   </svg>`;
 }
 
 function render(s){
   lastState = s;
-  if(s.auth_required) $('key-btn').classList.remove('hidden');
+  if(s.auth_required){ $('key-btn').classList.remove('hidden'); $('m-key-btn').classList.remove('hidden'); }
+  const bio = s.biometrics || {has_data:false,count:0,latest:null,avg_7d:{},items:[]};
+  $('sb-hc-dot').className = 'dot' + (bio.has_data ? '' : ' amb');
+  $('sb-hc-txt').textContent = bio.has_data ? `Synced · ${bio.latest.date}` : 'Ready to sync';
+
   $('date').textContent = s.date;
-  $('phase').textContent = `${s.day < 0 ? 'BELUM MULAI' : 'Day ' + s.day + ' / 90'} · Week ${s.week} (${s.phase})`;
-  $('pct-txt').textContent = `${s.pct}% → 2027-03-01`;
+  $('hero-title').innerHTML = s.day < 0 ? 'Pre-Launch <span>D0</span>' : `Day <span>${s.day}</span> / 90`;
+  $('phase').textContent = `Week ${s.week} · Fase ${s.phase} · Target BB ${s.bb_target} kg`;
+  $('m-phase').textContent = `D${Math.max(0,s.day)} · W${s.week} (${s.phase})`;
+  $('pct-txt').textContent = `${s.pct}%`;
   $('pbar').style.width = Math.max(0, Math.min(100, s.pct)) + '%';
   $('s-day').textContent = s.day < 0 ? 'D0' : s.day;
-  $('s-week').textContent = s.week;
-  $('s-streak').textContent = s.streak + ' hari';
+  $('s-week').textContent = `W${s.week}`;
+  $('s-streak').textContent = `${s.streak}h`;
   const done = s.checklist.filter(c => c.done).length;
   $('s-ck').textContent = `${done}/${s.checklist.length}`;
   $('msbox').innerHTML = (s.milestone || s.milestone_week) ? `<div class="ms">🏁 ${s.milestone || s.milestone_week}</div>` : '';
 
   // Tab 1: Hari Ini
   $('sched').className = 'card b' + s.schedule.color;
-  $('sched').innerHTML = `<div class="row"><b>${s.schedule.title}</b><span class="pill ${s.schedule.color}">${s.schedule.color==='O'?'Lari':s.schedule.color==='Y'?'Rest':'Workout'}</span></div><div class="sm dim" style="margin-top:4px">${s.schedule.detail}</div>`;
-  $('cklist').innerHTML = s.checklist.map(c => `<label class="ck"><input type="checkbox" key="${c.key}" ${c.done?'checked':''}><span class="box">✓</span><span class="lbl">${c.label}</span><span class="pill ${c.pillar}">${c.pillar}</span></label>`).join('');
+  $('sched').innerHTML = `<div class="row"><b style="font-size:15px">${s.schedule.title}</b><span class="pill ${s.schedule.color}">${s.schedule.color==='O'?'Lari':s.schedule.color==='Y'?'Rest':'Workout'}</span></div><div class="sm dim" style="margin-top:5px">${s.schedule.detail}</div>`;
+  const pName = {G:'Grooming & Hygiene', R:'Raga & Nutrisi', C:'Confidence & Postur', E:'Evaluasi & Tidur'};
+  const grouped = {};
+  s.checklist.forEach(c => (grouped[c.pillar] = grouped[c.pillar] || []).push(c));
+  $('cklist').innerHTML = Object.keys(grouped).map(pk =>
+    `<div class="ck-grp">${pName[pk] || pk}</div>` +
+    grouped[pk].map(c => `<label class="ck"><input type="checkbox" key="${c.key}" ${c.done?'checked':''}><span class="box">✓</span><span class="lbl">${c.label}</span><span class="pill ${c.pillar}">${c.pillar}</span></label>`).join('')
+  ).join('');
   $('cklist').querySelectorAll('input').forEach(i => i.onchange = async () => {
     await api('/api/checklist', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({key:i.getAttribute('key')})});
     refresh();
   });
   $('wk-n').textContent = s.week;
   $('misi').textContent = s.misi;
-  $('bbt').textContent = 'Target BB minggu ini: ' + s.bb_target + ' kg';
-  $('road').innerHTML = s.misr12.map(m => `<div class="wk ${m.current?'cur':''} ${m.milestone?'ms':''}" title="${m.milestone||''}">W${m.w}<b>${m.bb}</b>${m.milestone?'🏁':''}</div>`).join('');
-  $('log').innerHTML = s.log.length ? s.log.map(e => `<div><span class="dim sm" style="width:36px">${e.id}</span><code>${e.code}</code><span class="sm" style="width:28px">${e.score}/6</span><span class="sm dim" style="flex:1">${e.note||''}</span></div>`).join('') : '<div class="empty">Belum ada log</div>';
+  $('bbt').textContent = `Target berat badan minggu ini: ${s.bb_target} kg`;
+  $('road').innerHTML = s.misr12.map(m => `<div class="wk ${m.current?'cur':''} ${m.milestone?'ms':''}" title="${m.milestone||''}">W${m.w}<b>${m.bb}</b>${m.milestone?'🏁':m.phase.slice(0,3)}</div>`).join('');
+  $('log').innerHTML = s.log.length ? s.log.map(e => `<div><span class="mono xs dim" style="width:32px;flex:none">${e.id}</span><code>${e.code}</code><span class="mono xs" style="color:${e.score>=5?'var(--green)':'var(--gold)'};width:28px;flex:none">${e.score}/6</span><span class="sm dim" style="flex:1">${e.note||''}</span></div>`).join('') : '<div class="empty">Belum ada log</div>';
 
   // Tab 2: Progression
   const p = s.progression;
   $('ai-src').textContent = p.ai_analysis.source || 'Synced via Hermes AI';
   $('prog-rings').innerHTML = [
-    {t:'Timeline Program', pct:p.timeline_pct, sub:`Day ${s.day} / 90`, c:'#5aa7ff'},
-    {t:'Target Lean Bulk', pct:p.weight_pct, sub:`${s.weight_history.baseline_kg} → ${s.weight_history.latest_kg} kg`, c:'#3ecf8e'},
-    {t:'Kepatuhan Harian', pct:p.compliance_pct, sub:`Avg ${p.avg_score}/6 · Streak ${s.streak}`, c:'#f5b942'},
-    {t:'Nutrisi 3D Terakhir', pct:p.nutrition_3d_pct, sub:`${p.nutrition_3d_prot}g · ${p.nutrition_3d_kkal} kkal`, c:'#a78bfa'},
-  ].map(r => `<div class="ring-card"><div class="sm dim">${r.t}</div>${ringSVG(r.pct, r.c)}<div class="sm">${r.sub}</div></div>`).join('');
-  $('prog-pillars').innerHTML = p.pillars.map(pl => `<div style="margin-bottom:12px">
-    <div class="row sm" style="margin-bottom:4px"><b>${pl.label}</b><span class="dim">${pl.detail}</span></div>
-    <div class="bar"><div style="width:${Math.min(100, pl.pct)}%;background:var(--${pl.tone==='G'?'green':pl.tone==='B'?'blue':pl.tone==='P'?'purple':'amber'})"></div></div>
+    {t:'Timeline Program', pct:p.timeline_pct, sub:`Day ${s.day} / 90`, c:'#38BDF8', g:true},
+    {t:'Target Lean Bulk', pct:p.weight_pct, sub:`${s.weight_history.baseline_kg} → ${s.weight_history.latest_kg} kg`, c:'#10B981', g:false},
+    {t:'Kepatuhan Harian', pct:p.compliance_pct, sub:`Avg ${p.avg_score}/6 · Streak ${s.streak}`, c:'#FFB800', g:true},
+    {t:'Nutrisi 3D Terakhir', pct:p.nutrition_3d_pct, sub:`${p.nutrition_3d_prot}g · ${p.nutrition_3d_kkal} kkal`, c:'#A78BFA', g:false},
+  ].map(r => `<div class="ring-card"><div class="xs dim" style="font-weight:600;text-transform:uppercase;letter-spacing:.6px">${r.t}</div>${ringSVG(r.pct, r.c, r.g)}<div class="sm" style="font-weight:600">${r.sub}</div></div>`).join('');
+  const barCls = {G:'green', B:'cyan', P:'purple', A:''};
+  $('prog-pillars').innerHTML = p.pillars.map(pl => `<div style="margin-bottom:14px">
+    <div class="row sm" style="margin-bottom:6px"><b>${pl.label}</b><span class="dim">${pl.detail}</span></div>
+    <div class="bar ${barCls[pl.tone]||''}" style="height:9px"><div style="width:${Math.min(100, pl.pct)}%"></div></div>
   </div>`).join('');
-  $('prog-ai').innerHTML = p.ai_analysis.insights.map(ins => `<div style="padding:9px 10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-    <span class="sm">${ins.text}</span><span class="pill ${ins.tone||'G'}">${ins.tag||'Info'}</span>
+  $('prog-ai').innerHTML = p.ai_analysis.insights.map(ins => `<div style="padding:11px 12px;background:rgba(14,20,34,.68);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+    <span class="sm" style="line-height:1.5">${ins.text}</span><span class="pill ${ins.tone||'G'}">${ins.tag||'Info'}</span>
   </div>`).join('');
 
   // Tab 3: Timbang
@@ -484,69 +729,74 @@ function render(s){
   $('wt-chart').innerHTML = renderWeightChart(wt);
   $('wt-cards').innerHTML = wt.weeks.map(w => `<div class="w-card">
     ${w.photo_url ? `<img class="w-thumb" src="${w.photo_url}" onclick="openImg('${w.photo_url}','Timbang Week ${w.week}')">` : `<div class="w-thumb">⚖️</div>`}
-    <div><div class="sm dim">Week ${w.week}</div><b>${w.actual != null ? w.actual + ' kg' : '-'}</b>
-    <div class="sm" style="color:${w.delta>0?'var(--green)':'var(--dim)'}">${w.delta != null ? (w.delta>=0?'+':'')+w.delta+' kg' : 'Target '+w.target}</div></div>
+    <div><div class="xs dim">Week ${w.week}</div><b class="mono" style="font-size:15px">${w.actual != null ? w.actual + ' kg' : '-'}</b>
+    <div class="xs" style="color:${w.delta>0?'var(--green)':'var(--dim)'}">${w.delta != null ? (w.delta>=0?'+':'')+w.delta+' kg' : 'Target '+w.target}</div></div>
   </div>`).join('');
 
   // Tab 4: Makan
   const f = s.food;
   $('f-kkal').textContent = f.kkal.toLocaleString('id-ID') + ' kkal';
-  $('f-prot').textContent = f.protein + 'g protein';
+  $('f-prot').textContent = f.protein + ' g';
   $('f-bar').style.width = Math.min(100, f.kkal / f.target_kkal * 100) + '%';
-  $('f-target').textContent = `Target: ~${f.target_kkal.toLocaleString('id-ID')} kkal / ${f.target_protein}g`;
-  $('f-list').innerHTML = f.items.length ? f.items.map(i => `<div style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="dim">${i.t||''}</span> ${i.desc} <span class="dim sm">· ${i.kkal} kkal · ${i.protein}g</span></div>`).join('') : '<div class="empty">Belum ada makan hari ini</div>';
+  $('f-pbar').style.width = Math.min(100, f.protein / f.target_protein * 100) + '%';
+  $('f-target').textContent = `Target: ${f.target_kkal.toLocaleString('id-ID')} kkal / ${f.target_protein}g`;
+  $('f-list').innerHTML = f.items.length ? f.items.map(i => `<div style="padding:7px 0;border-bottom:1px solid rgba(30,41,66,.65);display:flex;justify-content:space-between;gap:8px"><span><span class="mono xs dim">${i.t||''}</span> ${i.desc}</span><span class="mono xs dim" style="white-space:nowrap">${i.kkal} · ${i.protein}g</span></div>`).join('') : '<div class="empty">Belum ada makan hari ini</div>';
   $('nut-chart').innerHTML = renderNutChart(s.nutrition_history);
   $('nut-history').innerHTML = s.nutrition_history.slice().reverse().map((d, idx) => `<details class="nut-day" ${idx<2?'open':''}>
-    <summary><span>${d.day} · ${d.date}</span><span><span style="color:var(--blue)">${d.kkal.toLocaleString('id-ID')} kkal</span> · <span style="color:var(--amber)">${d.protein}g</span></span></summary>
-    <div class="nut-items">${d.items.map(i => `<div><span><span class="dim">${i.t||''}</span> ${i.desc}</span><span class="dim">${i.kkal} kkal · ${i.protein}g</span></div>`).join('')}</div>
+    <summary><span><span class="mono" style="color:var(--gold)">${d.day}</span> · ${d.date}</span><span class="mono sm"><span style="color:var(--amber)">${d.kkal.toLocaleString('id-ID')} kkal</span> · <span style="color:var(--cyan)">${d.protein}g</span></span></summary>
+    <div class="nut-items">${d.items.map(i => `<div><span><span class="mono xs dim">${i.t||''}</span> ${i.desc}</span><span class="mono xs dim">${i.kkal} kkal · ${i.protein}g</span></div>`).join('')}</div>
   </details>`).join('') || '<div class="empty">Belum ada history makan</div>';
 
   // Tab 5: Aktivitas, Tidur, HR & Lari
   const rn = s.run_history;
-  const bio = s.biometrics || {has_data:false,count:0,latest:null,avg_7d:{},items:[]};
   const lb = bio.latest;
-  $('bio-status').textContent = bio.has_data ? `Synced (${lb.source})` : 'Health Connect Ready';
-  $('bio-status').className = 'pill ' + (bio.has_data ? 'G' : 'B');
+  $('bio-status').textContent = bio.has_data ? `● Synced (${lb.source})` : '● Health Connect Ready';
+  $('bio-status').className = 'pill ' + (bio.has_data ? 'G' : 'A');
   $('bio-sub').textContent = lb ? `Update terakhir: ${lb.date}` : 'Menunggu sinkronisasi Health Connect';
   $('bio-count').textContent = `${bio.count} hari tercatat`;
-  const slMin = lb && lb.sleep ? lb.sleep.duration_min : null;
-  const slSub = lb && lb.sleep && (lb.sleep.deep_min || lb.sleep.rem_min)
-    ? `Deep ${lb.sleep.deep_min||0}m · REM ${lb.sleep.rem_min||0}m`
+  const sl = lb && lb.sleep ? lb.sleep : null;
+  const slMin = sl ? sl.duration_min : null;
+  const slBar = sl && slMin ? (() => {
+    const d = (sl.deep_min||0)/slMin*100, l = (sl.light_min||0)/slMin*100, r = (sl.rem_min||0)/slMin*100;
+    return `<div class="sleep-mini"><div style="width:${d}%;background:#FF6B00" title="Deep"></div><div style="width:${l}%;background:#38BDF8" title="Light"></div><div style="width:${r}%;background:#FFB800" title="REM"></div></div>`;
+  })() : '';
+  const slSub = sl && (sl.deep_min || sl.rem_min)
+    ? `Deep ${sl.deep_min||0}m · REM ${sl.rem_min||0}m`
     : (bio.avg_7d && bio.avg_7d.sleep_min ? `Avg 7H: ${fmtSleep(bio.avg_7d.sleep_min)}` : 'Target ≥6 jam');
   const hrVal = lb ? (lb.resting_hr ?? lb.hr_avg ?? '-') : '-';
   const hrSub = lb
     ? [lb.hrv_ms != null ? `HRV ${lb.hrv_ms}ms` : null, lb.spo2_avg != null ? `SpO₂ ${lb.spo2_avg}%` : null].filter(Boolean).join(' · ') || 'BPM'
     : 'HRV / SpO₂ siap';
   $('bio-kpis').innerHTML = [
-    {v: lb && lb.steps != null ? lb.steps.toLocaleString('id-ID') : '-', l: lb && lb.active_kcal != null ? `Langkah · ${lb.active_kcal} kkal aktif` : 'Langkah harian'},
-    {v: fmtSleep(slMin), l: `Tidur terakhir · ${slSub}`},
-    {v: hrVal !== '-' ? `${hrVal} bpm` : '-', l: hrSub},
-    {v: `${rn.total_km} km`, l: `${rn.total_runs} sesi lari${rn.best_pr ? ` · PR ${rn.best_pr.pace}/km` : ''}`},
-  ].map(k => `<div class="stat"><b>${k.v}</b><span>${k.l}</span></div>`).join('');
-  $('bio-avg-lbl').textContent = bio.avg_7d && bio.avg_7d.steps ? `Avg ${(bio.avg_7d.steps).toLocaleString('id-ID')} lgh` : '7D Avg';
+    {v: lb && lb.steps != null ? lb.steps.toLocaleString('id-ID') : '-', l: lb && lb.active_kcal != null ? `Langkah · ${lb.active_kcal} kkal aktif` : 'Langkah harian', extra:''},
+    {v: fmtSleep(slMin), l: `Tidur · ${slSub}`, extra:slBar},
+    {v: hrVal !== '-' ? `${hrVal} bpm` : '-', l: hrSub, extra:''},
+    {v: `${rn.total_km} km`, l: `${rn.total_runs} sesi lari${rn.best_pr ? ` · PR ${rn.best_pr.pace}/km` : ''}`, extra:''},
+  ].map(k => `<div class="stat"><b>${k.v}</b><span>${k.l}</span>${k.extra}</div>`).join('');
+  $('bio-avg-lbl').textContent = bio.avg_7d && bio.avg_7d.steps ? `Avg ${bio.avg_7d.steps.toLocaleString('id-ID')} lgh` : '7D Avg';
   $('bio-chart').innerHTML = renderBioChart(bio.items);
   $('bio-table').innerHTML = bio.items.length ? `<table class="bio-tbl">
     <thead><tr><th>Tanggal</th><th>Langkah</th><th>Kalori Aktif</th><th>Tidur</th><th>HR / RHR</th><th>HRV</th><th>SpO₂</th><th>Sumber</th></tr></thead>
     <tbody>${bio.items.slice().reverse().map(b => `<tr>
-      <td><b>${b.day}</b> <span class="dim">${b.date}</span></td>
-      <td>${b.steps != null ? b.steps.toLocaleString('id-ID') : '-'}</td>
-      <td>${b.active_kcal != null ? b.active_kcal + ' kkal' : '-'}</td>
-      <td>${b.sleep ? fmtSleep(b.sleep.duration_min) : '-'}</td>
-      <td>${b.hr_avg ?? '-'}${b.resting_hr != null ? ` <span class="dim">(RHR ${b.resting_hr})</span>` : ''}</td>
-      <td>${b.hrv_ms != null ? b.hrv_ms + ' ms' : '-'}</td>
-      <td>${b.spo2_avg != null ? b.spo2_avg + '%' : '-'}</td>
+      <td><b class="mono" style="color:var(--gold)">${b.day}</b> <span class="dim">${b.date}</span></td>
+      <td class="mono">${b.steps != null ? b.steps.toLocaleString('id-ID') : '-'}</td>
+      <td class="mono">${b.active_kcal != null ? b.active_kcal + ' kkal' : '-'}</td>
+      <td class="mono">${b.sleep ? fmtSleep(b.sleep.duration_min) : '-'}</td>
+      <td class="mono">${b.hr_avg ?? '-'}${b.resting_hr != null ? ` <span class="dim">(RHR ${b.resting_hr})</span>` : ''}</td>
+      <td class="mono">${b.hrv_ms != null ? b.hrv_ms + ' ms' : '-'}</td>
+      <td class="mono">${b.spo2_avg != null ? b.spo2_avg + '%' : '-'}</td>
       <td><span class="pill">${b.source}</span></td>
     </tr>`).join('')}</tbody>
   </table>` : '<div class="empty">Belum ada data biometrik harian yang masuk.</div>';
 
   $('run-sum').textContent = `${rn.total_runs} sesi lari · Total ${rn.total_km} km`;
-  $('run-pr').innerHTML = rn.best_pr ? `<div class="ms" style="background:#10291c;border-color:var(--green);color:var(--green)">🏆 Best 5K PR: <b>${rn.best_pr.duration}</b> (pace ${rn.best_pr.pace}/km) — ${rn.best_pr.date}</div>` : '';
+  $('run-pr').innerHTML = rn.best_pr ? `<div class="ms" style="background:linear-gradient(90deg,rgba(255,107,0,.16),rgba(255,184,0,.06));border-color:rgba(255,184,0,.45)">🏆 Best 5K PR: <b class="mono">${rn.best_pr.duration}</b> (pace <span class="mono">${rn.best_pr.pace}</span>/km) — ${rn.best_pr.date}</div>` : '';
   $('run-list').innerHTML = rn.runs.length ? rn.runs.map(r => {
-    const extra = [r.hr_avg != null ? `HR ${r.hr_avg}${r.hr_max ? '/'+r.hr_max : ''} bpm` : null, r.kcal != null ? `${r.kcal} kkal` : null].filter(Boolean).join(' · ');
+    const extra = [r.hr_avg != null ? `HR ${r.hr_avg}${r.hr_max ? '/'+r.hr_max : ''}` : null, r.kcal != null ? `${r.kcal} kkal` : null].filter(Boolean).join(' · ');
     return `<div class="run-card">
       ${r.screenshot ? `<img class="run-thumb" src="${r.screenshot}" onclick="openImg('${r.screenshot}','Strava ${r.date}')">` : `<div class="run-thumb">🏃</div>`}
-      <div style="flex:1"><div class="row"><b>${r.date} · ${r.distance_km} km</b>${r.is_pr?'<span class="pill G">PR</span>':'<span class="pill">'+r.source+'</span>'}</div>
-      <div class="sm" style="color:var(--blue);margin:2px 0">Durasi ${r.duration} · Pace ${r.pace}/km${extra ? ' · ' + extra : ''}</div>
+      <div style="flex:1"><div class="row"><b class="mono">${r.date} · ${r.distance_km} km</b>${r.is_pr?'<span class="pill PR">PR</span>':'<span class="pill">'+r.source+'</span>'}</div>
+      <div class="sm mono" style="color:var(--cyan);margin:3px 0">${r.duration} · ${r.pace}/km${extra ? ' · ' + extra : ''}</div>
       <div class="sm dim">${r.note||'-'}</div></div>
     </div>`;
   }).join('') : '<div class="empty">Belum ada riwayat lari</div>';
@@ -554,7 +804,7 @@ function render(s){
 
 function renderEvidence(){
   const cats = [
-    {id:'baseline', lbl:'Baseline (Day 0)'},
+    {id:'baseline', lbl:'Baseline'},
     {id:'bulan1', lbl:'Bulan 1'},
     {id:'bulan2', lbl:'Bulan 2'},
     {id:'bulan3', lbl:'Bulan 3'},
@@ -571,9 +821,35 @@ function renderEvidence(){
   const cmpCat = $('cmp-sel').value;
   const baseFront = evAll.find(e => e.category === 'baseline' && e.name.toLowerCase().includes('front')) || evAll.find(e => e.category === 'baseline');
   const afterFront = evAll.find(e => e.category === cmpCat && e.name.toLowerCase().includes('front')) || evAll.find(e => e.category === cmpCat);
-  $('cmp-box').innerHTML = `
-    <div class="cmp-slot"><div class="sm dim">Day 0 (Baseline)</div>${baseFront ? `<img src="${baseFront.url}" onclick="openImg('${baseFront.url}','Day 0')">` : '<div class="empty">Belum ada</div>'}</div>
-    <div class="cmp-slot"><div class="sm" style="color:var(--green)">${cmpCat.toUpperCase()}</div>${afterFront ? `<img src="${afterFront.url}" onclick="openImg('${afterFront.url}','${cmpCat}')">` : '<div class="empty">Belum ada foto</div>'}</div>`;
+  if(baseFront && afterFront){
+    $('cmp-box').innerHTML = `<div class="ba-wrap" id="ba-slider">
+      <img src="${baseFront.url}" alt="Before">
+      <img class="ba-after" id="ba-after" src="${afterFront.url}" alt="After">
+      <div class="ba-line" id="ba-line"></div>
+      <div class="ba-handle" id="ba-handle">⇄</div>
+      <span class="ba-lbl l">DAY 0</span>
+      <span class="ba-lbl r">${cmpCat.toUpperCase()}</span>
+      <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Before after slider">
+    </div>`;
+    const rng = $('ba-range');
+    rng.oninput = () => {
+      const v = rng.value;
+      $('ba-after').style.clipPath = `inset(0 0 0 ${v}%)`;
+      $('ba-line').style.left = v + '%';
+      $('ba-handle').style.left = v + '%';
+    };
+  } else {
+    $('cmp-box').innerHTML = `<div class="grid2">
+      <div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center">
+        <div class="xs dim" style="margin-bottom:8px;letter-spacing:.8px;text-transform:uppercase">Day 0 (Baseline)</div>
+        ${baseFront ? `<img src="${baseFront.url}" onclick="openImg('${baseFront.url}','Day 0')" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px;cursor:pointer">` : '<div class="empty">Belum ada foto</div>'}
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center">
+        <div class="xs" style="color:var(--gold);margin-bottom:8px;letter-spacing:.8px;text-transform:uppercase">${cmpCat.toUpperCase()}</div>
+        ${afterFront ? `<img src="${afterFront.url}" onclick="openImg('${afterFront.url}','${cmpCat}')" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px;cursor:pointer">` : `<div class="empty">Upload foto ${cmpCat} untuk mengaktifkan slider Before / After</div>`}
+      </div>
+    </div>`;
+  }
 }
 $('cmp-sel').onchange = renderEvidence;
 
@@ -589,17 +865,17 @@ async function uploadFile(inputEl, btnEl, category, defaultText){
   inputEl.value = '';
 }
 $('up-wt').onclick = () => $('f-wt').click();
-$('f-wt').onchange = () => uploadFile($('f-wt'), $('up-wt'), 'timbang', '+ Upload Foto Timbangan');
+$('f-wt').onchange = () => uploadFile($('f-wt'), $('up-wt'), 'timbang', '⚖️ + Upload Foto Timbangan');
 $('up-run').onclick = () => $('f-run').click();
-$('f-run').onchange = () => uploadFile($('f-run'), $('up-run'), 'strava', '+ Upload Screenshot Strava');
+$('f-run').onchange = () => uploadFile($('f-run'), $('up-run'), 'strava', '🏃 + Upload Screenshot Strava');
 $('up-ev-btn').onclick = () => $('f-ev').click();
-$('f-ev').onchange = () => uploadFile($('f-ev'), $('up-ev-btn'), evTab === 'all' ? 'bulan1' : evTab, '+ Upload Foto Fase Ini');
+$('f-ev').onchange = () => uploadFile($('f-ev'), $('up-ev-btn'), evTab === 'all' ? 'bulan1' : evTab, '+ Upload Foto Fase');
 
 function openModal(html){ $('modal-body').innerHTML = html; $('modal-bg').classList.remove('hidden'); }
 function closeModal(){ $('modal-bg').classList.add('hidden'); }
 $('modal-bg').onclick = e => { if(e.target === $('modal-bg')) closeModal(); };
 function openImg(url, title){
-  openModal(`<div class="row" style="margin-bottom:10px"><b>${title}</b><button class="btn sec" onclick="closeModal()">Tutup</button></div><img src="${url}" style="width:100%;max-height:72vh;object-fit:contain;border-radius:10px">`);
+  openModal(`<div class="row" style="margin-bottom:12px"><b>${title}</b><button class="btn sec" onclick="closeModal()">Tutup</button></div><img src="${url}" style="width:100%;max-height:74vh;object-fit:contain;border-radius:12px">`);
 }
 function openKeyModal(){
   const cur = localStorage.getItem('glowup_api_key') || '';
@@ -608,13 +884,16 @@ function openKeyModal(){
     <div class="row"><button class="btn sec" onclick="closeModal()">Batal</button><button class="btn" onclick="localStorage.setItem('glowup_api_key',$('ak-in').value.trim());closeModal()">Simpan</button></div>`);
 }
 $('key-btn').onclick = openKeyModal;
-$('dev-badge').onclick = () => {
-  openModal(`<h3 style="margin-bottom:6px">Mode Tampilan (Device View)</h3><p class="sm dim" style="margin-bottom:10px">Otomatis mendeteksi Mobile / Desktop dari User-Agent & ukuran layar, atau pilih manual:</p>
-    <div class="tabs"><button class="tab ${viewPref==='auto'?'on':''}" onclick="setView('auto')">Auto Detect</button>
+$('m-key-btn').onclick = openKeyModal;
+function openDevModal(){
+  openModal(`<h3 style="margin-bottom:6px">Mode Tampilan</h3><p class="sm dim" style="margin-bottom:12px">Otomatis mendeteksi Mobile / Desktop dari layar, atau pilih manual:</p>
+    <div class="tabs" style="margin-bottom:14px"><button class="tab ${viewPref==='auto'?'on':''}" onclick="setView('auto')">Auto Detect</button>
     <button class="tab ${viewPref==='mobile'?'on':''}" onclick="setView('mobile')">Mobile View</button>
     <button class="tab ${viewPref==='desktop'?'on':''}" onclick="setView('desktop')">Desktop View</button></div>
     <button class="btn sec" style="width:100%" onclick="closeModal()">Tutup</button>`);
-};
+}
+$('dev-badge').onclick = openDevModal;
+$('m-dev-badge').onclick = openDevModal;
 function setView(v){ viewPref = v; localStorage.setItem('glowup_view', v); detectDevice(); closeModal(); }
 
 async function refresh(){
