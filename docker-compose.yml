@@ -1,0 +1,17 @@
+services:
+  glowup:
+    build: .
+    container_name: glowup
+    restart: unless-stopped
+    mem_limit: 64m
+    networks:
+      proxy-net:
+        ipv4_address: 172.18.0.64
+    volumes:
+      - /home/al/glowup:/app/data
+    environment:
+      - TZ=Asia/Jakarta
+      - API_KEY=${GLOWUP_API_KEY:-}
+networks:
+  proxy-net:
+    external: true

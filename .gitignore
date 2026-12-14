@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Local secrets & env
+.env
+*.env
+
+# Personal data & exports (do NOT commit)
+data/
+evidence/
+baseline/
+tracker.md
+web_state.json
+*.zip
+*.db
+*.tar.gz
