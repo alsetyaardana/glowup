@@ -47,15 +47,18 @@ body{
 /* SHELL LAYOUT */
 .shell{display:flex;min-height:100vh}
 .sidebar{
-  width:236px;flex:none;background:rgba(14,20,34,.92);border-right:1px solid var(--line);
+  width:248px;flex:none;background:rgba(14,20,34,.92);border-right:1px solid var(--line);
   padding:20px 14px;display:flex;flex-direction:column;gap:18px;
   position:sticky;top:0;height:100vh;z-index:20;
 }
-.brand{display:flex;align-items:center;gap:11px;padding:4px 6px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 4px}
 .brand-mark{width:38px;height:38px;border-radius:11px;flex:none;background:var(--card);border:1px solid rgba(255,184,0,.22);display:grid;place-items:center;box-shadow:0 0 18px rgba(255,107,0,.18)}
-.wordmark{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1}
-.wordmark .up{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wordsub{font-size:9.5px;letter-spacing:2.2px;color:var(--dim);font-weight:600;margin-top:3px;text-transform:uppercase}
+.wordmark{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
+.wordmark .brand-up{
+  display:inline;border:none;padding:0;margin:0;border-radius:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.wordsub{font-size:10px;letter-spacing:.35px;color:var(--dim);font-weight:600;margin-top:3px;line-height:1.25}
 .snav{display:flex;flex-direction:column;gap:4px;flex:1}
 .snav button{
   display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:11px;
@@ -181,15 +184,32 @@ html[data-device="mobile"] .stats{grid-template-columns:repeat(2,1fr);gap:9px}
 /* ROADMAP */
 .road{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
 @media(max-width:520px){.road{grid-template-columns:repeat(4,1fr)}}
-.wk{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 5px;text-align:center;font-size:10.5px;color:var(--dim);transition:.15s}
-.wk b{display:block;font:700 12px var(--mono);color:var(--tx);margin:2px 0}
+.wk{
+  background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 4px;
+  text-align:center;font-size:10px;color:var(--dim);transition:.15s;position:relative;
+  display:flex;flex-direction:column;justify-content:center;min-height:60px;
+}
+.wk b{display:block;font:700 11px var(--mono);color:var(--tx);margin:2px 0;white-space:nowrap}
 .wk.cur{border-color:var(--amber);background:linear-gradient(180deg,rgba(255,107,0,.18),rgba(20,27,45,.9));color:var(--gold);box-shadow:0 0 14px rgba(255,107,0,.22)}
 .wk.ms{border-color:rgba(255,184,0,.45)}
+.wk .ms-ic{position:absolute;top:4px;right:5px;font-size:9px;line-height:1}
 
-/* LOG */
-.log div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(30,41,66,.65);font-size:12.5px;align-items:flex-start}
-.log div:last-child{border:none}
-.log code{font-family:var(--mono);color:var(--cyan);font-size:11.5px;background:rgba(56,189,248,.08);padding:1px 6px;border-radius:6px}
+/* LOG — COMPACT EXPANDABLE */
+.log-list{display:flex;flex-direction:column;gap:7px;max-height:248px;overflow-y:auto;padding-right:2px}
+.log-item{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 11px;transition:border-color .15s}
+.log-item:hover,.log-item[open]{border-color:var(--line2)}
+.log-item summary{
+  display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;min-width:0;
+}
+.log-item summary::-webkit-details-marker{display:none}
+.log-dots{display:inline-flex;gap:3px;flex:none}
+.log-dots i{width:6px;height:6px;border-radius:50%;background:#26324A;display:block}
+.log-dots i.on{background:var(--green);box-shadow:0 0 6px rgba(16,185,129,.55)}
+.log-preview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--dim)}
+.log-item[open] .log-preview{color:var(--tx)}
+.log-full{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--dim)}
+.log-chev{font-size:10px;color:var(--dim);flex:none;transition:transform .16s}
+.log-item[open] .log-chev{transform:rotate(180deg);color:var(--gold)}
 
 /* RADIAL RINGS */
 .rings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
@@ -250,8 +270,8 @@ html[data-device="mobile"] .stats{grid-template-columns:repeat(2,1fr);gap:9px}
 .ev-cap{position:absolute;left:8px;right:8px;bottom:8px;font:600 10.5px var(--font);background:rgba(11,15,25,.84);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px;color:var(--tx);text-align:center;border:1px solid rgba(255,255,255,.08)}
 
 /* UPLOAD & BUTTONS */
-.up{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;border:1.5px dashed #314266;border-radius:13px;color:var(--dim);cursor:pointer;font:600 13px var(--font);margin-top:10px;background:rgba(14,20,34,.45);transition:.16s}
-.up:hover{border-color:var(--amber);color:var(--gold);background:rgba(255,107,0,.06)}
+.upload-zone{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;border:1.5px dashed #314266;border-radius:13px;color:var(--dim);cursor:pointer;font:600 13px var(--font);margin-top:10px;background:rgba(14,20,34,.45);transition:.16s}
+.upload-zone:hover{border-color:var(--amber);color:var(--gold);background:rgba(255,107,0,.06)}
 .btn{background:var(--grad);color:#0B0F19;border:none;border-radius:10px;padding:9px 16px;font:700 13px var(--font);cursor:pointer;box-shadow:0 4px 16px rgba(255,107,0,.25);transition:.15s}
 .btn:hover{filter:brightness(1.06)}
 .btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line2);box-shadow:none}
@@ -293,8 +313,8 @@ svg text{font-family:var(--font)}
       <svg width="22" height="22" viewBox="0 0 64 64"><path d="M44 21A17 17 0 1 0 49 33H33" fill="none" stroke="url(#amberGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 43C22 41 34 31 48 16" fill="none" stroke="url(#amberGrad)" stroke-width="4.5" stroke-linecap="round"/><path d="M40 16h9v9" fill="none" stroke="#FFB800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div>
-      <div class="wordmark" style="font-size:18px">glow<span class="up">up</span></div>
-      <div class="xs dim" id="m-phase">Memuat...</div>
+      <div class="wordmark" style="font-size:17px">glow<span class="brand-up">up</span></div>
+      <div class="xs dim" style="font-size:9.5px">Man can GlowUp in 90 Days</div>
     </div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
@@ -309,9 +329,9 @@ svg text{font-family:var(--font)}
       <div class="brand-mark">
         <svg width="24" height="24" viewBox="0 0 64 64"><path d="M44 21A17 17 0 1 0 49 33H33" fill="none" stroke="url(#amberGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 43C22 41 34 31 48 16" fill="none" stroke="url(#amberGrad)" stroke-width="4.5" stroke-linecap="round"/><path d="M40 16h9v9" fill="none" stroke="#FFB800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div>
-        <div class="wordmark">glow<span class="up">up</span></div>
-        <div class="wordsub">90 Days</div>
+      <div style="min-width:0">
+        <div class="wordmark">glow<span class="brand-up">up</span></div>
+        <div class="wordsub">Man can GlowUp in 90 Days</div>
       </div>
     </div>
 
@@ -366,8 +386,8 @@ svg text{font-family:var(--font)}
           </div>
           <div class="sec-h"><h2>Roadmap 12 Minggu</h2><span class="xs dim">🏁 Milestone</span></div>
           <div class="card"><div class="road" id="road"></div></div>
-          <div class="sec-h"><h2>Log Harian</h2></div>
-          <div class="card log" id="log"></div>
+          <div class="sec-h"><h2>Log Harian</h2><span class="xs dim" id="log-hint">Klik untuk detail</span></div>
+          <div class="card" style="padding:12px"><div class="log-list" id="log"></div></div>
         </div>
       </div>
     </section>
@@ -408,7 +428,7 @@ svg text{font-family:var(--font)}
         <div class="card">
           <div class="row" style="margin-bottom:6px"><b>Upload Foto Timbangan</b><span class="xs dim">Auto-tag tanggal</span></div>
           <p class="sm dim" style="margin-bottom:8px">Hermes AI otomatis membaca angka timbangan dari foto, atau upload manual di sini:</p>
-          <label class="up" id="up-wt">⚖️ + Upload Foto Timbangan</label>
+          <label class="upload-zone" id="up-wt">⚖️ + Upload Foto Timbangan</label>
           <input type="file" id="f-wt" accept="image/*" hidden>
         </div>
       </div>
@@ -476,7 +496,7 @@ svg text{font-family:var(--font)}
           </div>
           <div id="run-pr"></div>
           <div id="run-list" style="margin-top:10px"></div>
-          <label class="up" id="up-run">🏃 + Upload Screenshot Strava</label>
+          <label class="upload-zone" id="up-run">🏃 + Upload Screenshot Strava</label>
           <input type="file" id="f-run" accept="image/*" hidden>
         </div>
       </div>
@@ -674,7 +694,6 @@ function render(s){
   $('date').textContent = s.date;
   $('hero-title').innerHTML = s.day < 0 ? 'Pre-Launch <span>D0</span>' : `Day <span>${s.day}</span> / 90`;
   $('phase').textContent = `Week ${s.week} · Fase ${s.phase} · Target BB ${s.bb_target} kg`;
-  $('m-phase').textContent = `D${Math.max(0,s.day)} · W${s.week} (${s.phase})`;
   $('pct-txt').textContent = `${s.pct}%`;
   $('pbar').style.width = Math.max(0, Math.min(100, s.pct)) + '%';
   $('s-day').textContent = s.day < 0 ? 'D0' : s.day;
@@ -701,8 +720,22 @@ function render(s){
   $('wk-n').textContent = s.week;
   $('misi').textContent = s.misi;
   $('bbt').textContent = `Target berat badan minggu ini: ${s.bb_target} kg`;
-  $('road').innerHTML = s.misr12.map(m => `<div class="wk ${m.current?'cur':''} ${m.milestone?'ms':''}" title="${m.milestone||''}">W${m.w}<b>${m.bb}</b>${m.milestone?'🏁':m.phase.slice(0,3)}</div>`).join('');
-  $('log').innerHTML = s.log.length ? s.log.map(e => `<div><span class="mono xs dim" style="width:32px;flex:none">${e.id}</span><code>${e.code}</code><span class="mono xs" style="color:${e.score>=5?'var(--green)':'var(--gold)'};width:28px;flex:none">${e.score}/6</span><span class="sm dim" style="flex:1">${e.note||''}</span></div>`).join('') : '<div class="empty">Belum ada log</div>';
+  $('road').innerHTML = s.misr12.map(m => `<div class="wk ${m.current?'cur':''} ${m.milestone?'ms':''}" title="${m.milestone||''}">${m.milestone?'<span class="ms-ic">🏁</span>':''}<span>W${m.w}</span><b>${m.bb.replace('–','-')}</b><span>${m.phase.slice(0,3)}</span></div>`).join('');
+  $('log').innerHTML = s.log.length ? s.log.map(e => {
+    const dots = (e.code || '').split('').map(c => `<i class="${c==='1'?'on':''}"></i>`).join('');
+    const tone = e.score >= 5 ? 'G' : (e.score >= 3 ? 'A' : 'R');
+    const summaryTxt = (e.note || '-').split('—')[0].split('.')[0].trim();
+    return `<details class="log-item">
+      <summary>
+        <span class="mono xs" style="color:var(--gold);font-weight:700;width:30px;flex:none">${e.id}</span>
+        <span class="log-dots" title="${e.code}">${dots}</span>
+        <span class="pill ${tone}" style="padding:2px 7px;font-size:10px">${e.score}/6</span>
+        <span class="log-preview">${summaryTxt}</span>
+        <span class="log-chev">▾</span>
+      </summary>
+      <div class="log-full">${e.note || '-'}</div>
+    </details>`;
+  }).join('') : '<div class="empty">Belum ada log</div>';
 
   // Tab 2: Progression
   const p = s.progression;
