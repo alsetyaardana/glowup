@@ -773,15 +773,34 @@ class H(SimpleHTTPRequestHandler):
                     return self._json({"error": "numeric distance_km required"}, 400)
             if isinstance(body.get("sleep"), dict):
                 sl = bio.setdefault("sleep", {})
-                for k in ("duration_min", "deep_min", "light_min", "rem_min", "awake_min", "nap_min"):
-                    if body["sleep"].get(k) is not None:
-                        try:
-                            sl[k] = int(round(float(body["sleep"][k])))
-                        except (TypeError, ValueError):
-                            return self._json({"error": f"numeric sleep.{k} required"}, 400)
-                for k in ("bedtime", "wake_time"):
-                    if body["sleep"].get(k):
-                        sl[k] = str(body["sleep"][k])[:10]
+                in_sleep = body["sleep"]
+                prev_dur = sl.get("duration_min") if isinstance(sl.get("duration_min"), (int, float)) else 0
+                in_dur = in_sleep.get("duration_min")
+                try:
+                    in_dur_i = int(round(float(in_dur))) if in_dur is not None else None
+                except (TypeError, ValueError):
+                    return self._json({"error": "numeric sleep.duration_min required"}, 400)
+                is_nap_only = (in_dur_i is not None and in_dur_i < 90 and prev_dur >= 90)
+                if is_nap_only:
+                    # Keep longer main sleep intact and record shorter incoming session as nap
+                    sl["nap_min"] = max(int(sl.get("nap_min") or 0), in_dur_i)
+                else:
+                    if in_dur_i is not None:
+                        sl["duration_min"] = in_dur_i
+                    for k in ("deep_min", "light_min", "rem_min", "awake_min"):
+                        if in_sleep.get(k) is not None:
+                            try:
+                                sl[k] = int(round(float(in_sleep[k])))
+                            except (TypeError, ValueError):
+                                return self._json({"error": f"numeric sleep.{k} required"}, 400)
+                    for k in ("bedtime", "wake_time"):
+                        if in_sleep.get(k):
+                            sl[k] = str(in_sleep[k])[:10]
+                if in_sleep.get("nap_min") is not None:
+                    try:
+                        sl["nap_min"] = int(round(float(in_sleep["nap_min"])))
+                    except (TypeError, ValueError):
+                        return self._json({"error": "numeric sleep.nap_min required"}, 400)
                 if isinstance(sl.get("duration_min"), int) and sl["duration_min"] >= 360:
                     day["tidur"] = True
             bio["updated_at"] = datetime.now().isoformat(timespec="seconds")
